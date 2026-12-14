@@ -57,7 +57,7 @@ Supuesto: **una entrevista dura unos 6 minutos**.
 
 ## Opción gratuita probada: avatar 3D en el navegador
 
-- **Demo:** `demo-cotizador/ari-3d.html` junto con `demo-cotizador/ari.glb`.
+- **Demo:** `demo-cotizador/ari-3d.html` (el personaje va incluido dentro de la página).
 - **Personaje:** «mpfb.glb» de TalkingHead, hecho con MakeHuman/MPFB y con **licencia CC0** (uso libre, también comercial). Se comprimió de 37 MB a 8,8 MB: texturas WebP de 1024 px y sin normales en las formas de la cara.
 - **Animación:** librería **TalkingHead** (licencia MIT, Three.js), que corre en el navegador del cliente y no tiene costo por minuto.
 - **Voz:** la del navegador (gratis). Los labios siguen un ritmo estimado por palabra; la sincronía es aproximada.
