@@ -375,6 +375,35 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; li
 .foto-op.fo-premium[aria-pressed="true"] { box-shadow: 0 0 0 3px #e9b949; background: var(--panel); }
 .foto-op.fo-premium[aria-pressed="true"]::after { background-color: #e9b949; }
 
+
+/* Ari: asesor que acompaña cada paso (en la versión real, video grabado del avatar) */
+.col { min-width: 0; }
+.ari { display: flex; gap: 16px; align-items: center; padding: 16px 18px; margin-bottom: 22px; border-radius: 18px; color: #eaf7fc;
+  background: radial-gradient(120% 160% at 0% 0%, rgba(110, 227, 251, .18), transparent 55%), linear-gradient(135deg, #00182b, #0b3354); border: 1px solid #1d4a6e; box-shadow: 0 12px 30px rgba(0, 24, 43, .25); }
+.ari-cara { position: relative; width: 84px; height: 84px; flex: none; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #12507a, #00182b 70%); box-shadow: 0 0 0 2px rgba(110, 227, 251, .35); }
+.ari-cara video { width: 100%; height: 100%; object-fit: cover; }
+.ari-cara svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ari-cara .anillo { fill: none; stroke: #6ee3fb; stroke-linecap: round; transform-origin: 50% 50%; }
+.ari-cara .a1 { opacity: .95; } .ari-cara .a2 { opacity: .6; } .ari-cara .a3 { opacity: .32; }
+.ari.hablando .a1 { animation: latido .9s ease-in-out infinite; }
+.ari.hablando .a2 { animation: latido .9s ease-in-out .15s infinite; }
+.ari.hablando .a3 { animation: latido .9s ease-in-out .3s infinite, giro 6s linear infinite; }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes giro { to { transform: rotate(360deg); } }
+.ari-txt { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.ari-nom { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6ee3fb; display: flex; align-items: center; gap: 8px; }
+.ari-nom i { width: 8px; height: 8px; border-radius: 50%; background: #4fd69c; box-shadow: 0 0 8px #4fd69c; }
+.ari-dice { margin: 0; font-size: 16.5px; line-height: 1.45; min-height: 2.9em; }
+.ari-dice::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #6ee3fb; opacity: 0; }
+.ari.escribiendo .ari-dice::after { opacity: 1; animation: parpadeo .8s steps(2) infinite; }
+@keyframes parpadeo { 50% { opacity: 0; } }
+.ari-ctrl { display: flex; gap: 8px; flex-wrap: wrap; }
+.ari-ctrl button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid #2a5b80; background: rgba(255, 255, 255, .06); color: #eaf7fc; font-size: 13px; font-weight: 700; }
+.ari-ctrl button[aria-pressed="true"] { background: #6ee3fb; border-color: #6ee3fb; color: #00182b; }
+.ari-ctrl svg { width: 15px; height: 15px; }
+.ari-nota { font-size: 11.5px; color: #8fb3c9; }
+@media (max-width: 520px) { .ari { padding: 14px; gap: 12px; align-items: flex-start; } .ari-cara { width: 64px; height: 64px; } .ari-dice { font-size: 15.5px; } }
+@media (prefers-reduced-motion: reduce) { .ari.hablando .anillo { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
@@ -388,7 +417,8 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; li
 </header>
 
 <div class="layout wrap">
-  <main id="paso" class="paso" aria-live="polite"></main>
+  <div class="col"><section id="ari" class="ari" aria-label="Ari, tu asesor virtual"></section>
+  <main id="paso" class="paso" aria-live="polite"></main></div>
   <aside class="resumen" id="resumen" aria-label="Resumen de tu proyecto"></aside>
 </div>
 
@@ -542,6 +572,9 @@ const P = {
   star: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",
   check: "M5 12l5 5 9-10",
   chev: "M6 9l6 6 6-6",
+  vol: "M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11",
+  mute: "M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6",
+  replay: "M4 12a8 8 0 1 0 3-6.2M4 4v4h4",
   building: "M5 21V4h10v17M15 9h4v12M8 8h2M8 12h2M8 16h2M3 21h18",
   barn: "M3 21V10l9-6 9 6v11M3 21h18M9 21v-6h6v6M9 15l6 6M15 15l-6 6",
   briefcase: "M3 8h18v12H3zM9 8V5h6v3M3 13h18",
@@ -1017,6 +1050,70 @@ function abrirPolitica() {
   v.querySelector("button").focus();
 }
 
+
+/* ---------- Ari: el asesor que entrevista ----------
+   Demo: anillos animados + voz del navegador. Versión real: un video corto
+   grabado con el avatar por cada paso (ARI_VIDEO[paso] = "url.mp4"). */
+const ARI_VIDEO = {};
+const ARI_GUION = {
+  datos: () => "¡Hola! Soy Ari, de Click Control. Te voy a acompañar a armar la domótica de tu casa en pocos minutos. Empecemos: ¿cómo te llamas y a qué WhatsApp te enviamos tu cotización?",
+  casa: n => `Mucho gusto${n ? ", " + n : ""}. Cuéntame de tu vivienda: ¿es casa, apartamento, finca u oficina? ¿En qué ciudad está y cuántos pisos tiene?`,
+  espacios: () => "Ahora recorramos tu casa. Suma los espacios que tiene cada piso: habitaciones, baños, sala, cocina… Si falta alguno, lo agregas al final.",
+  sistemas: n => `${n ? n + ", ¿qué" : "¿Qué"} te gustaría automatizar? Te recomiendo el paquete Premium: es la experiencia completa. Si prefieres, elige sistema por sistema.`,
+  cortinas: () => "Las cortinas las hacemos a tu medida, así que un asesor te llamará para esa parte. Por ahora solo dime en qué espacios las quieres.",
+  ilum: () => "Elige el estilo de interruptores que más te guste. Después revisamos, espacio por espacio, cuántos van y de cuántos botones.",
+  sonido: () => "¿Dónde quieres música? Con el sonido Profesional vas a sentir cada canción como en un concierto, en toda la casa.",
+  cine: () => "Hablemos de cine en casa. El paquete Avanzado convierte tu sala en una sala de cine de verdad.",
+  cerraduras: () => "Para tus puertas: dime de qué material son y elige la cerradura. La Premium abre con tu huella y se ve espectacular.",
+  opc: () => "Ahora agrega cámaras y sensores donde los necesites. Vamos espacio por espacio, sin afán.",
+  pant: () => "¿Quieres llevar tu casa al siguiente nivel? Una pantalla en la pared controla luces, música y escenas.",
+  wifi: () => "Todo tu sistema depende de una buena señal. ¿Quieres que diseñemos tu red WiFi?",
+  voz: () => "Por último: ¿quieres manejar tu casa con la voz? Todo lo que elegiste funciona con Alexa y Google.",
+  resumen: n => `¡Listo${n ? ", " + n : ""}! Esta es tu cotización. Si la tomas en los próximos 10 días, tienes un 5% de descuento. ¿Agendamos una visita para confirmarlo todo?`,
+  listo: n => `¡Gracias${n ? ", " + n : ""}! Muy pronto te escribimos por WhatsApp. Fue un gusto acompañarte.`
+};
+let ariVozOn = false, ariUltimo = "", ariTimer = 0, ariVoces = [];
+try { ariVozOn = localStorage.getItem("cc-ari-voz") === "1"; } catch (e) {}
+const ttsOk = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
+if (ttsOk) { const cargar = () => { ariVoces = speechSynthesis.getVoices(); }; cargar(); speechSynthesis.onvoiceschanged = cargar; }
+function vozEs() {
+  const pref = ["es-CO", "es-MX", "es-US", "es-419", "es-ES"];
+  for (const l of pref) { const v = ariVoces.find(x => x.lang === l || x.lang.replace("_", "-") === l); if (v) return v; }
+  return ariVoces.find(x => /^es/i.test(x.lang));
+}
+const RINGS = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="anillo a3" cx="50" cy="50" r="40" stroke-width="3" stroke-dasharray="70 18 40 22"/><circle class="anillo a2" cx="50" cy="50" r="29" stroke-width="3.5" stroke-dasharray="120 20"/><circle class="anillo a1" cx="50" cy="50" r="17" stroke-width="4"/><circle cx="50" cy="50" r="6" fill="#6ee3fb"/></svg>`;
+function pintarAri(p) {
+  const box = $("#ari"); if (!box) return;
+  const v = ARI_VIDEO[p];
+  box.innerHTML = `<div class="ari-cara">${v ? `<video src="${v}" playsinline ${ariVozOn ? "" : "muted"} autoplay></video>` : RINGS}</div>
+    <div class="ari-txt"><span class="ari-nom"><i></i>Ari · tu asesor Click Control</span>
+      <p class="ari-dice" id="ariDice"></p>
+      <div class="ari-ctrl">
+        ${ttsOk || v ? `<button type="button" data-act="ariVoz" aria-pressed="${ariVozOn}">${ico(ariVozOn ? "vol" : "mute", "")}${ariVozOn ? "Voz activada" : "Escuchar a Ari"}</button>
+        <button type="button" data-act="ariRepetir">${ico("replay", "")}Repetir</button>` : ""}
+      </div></div>`;
+}
+function ariDecir(p, forzar) {
+  const g = ARI_GUION[p]; if (!g) return;
+  const txt = g(primerNombre());
+  if (!forzar && txt === ariUltimo) return;
+  ariUltimo = txt;
+  pintarAri(p);
+  const box = $("#ari"), el = $("#ariDice");
+  clearInterval(ariTimer);
+  if (ttsOk) speechSynthesis.cancel();
+  const quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  box.classList.add("hablando", "escribiendo");
+  if (quieto) { el.textContent = txt; box.classList.remove("escribiendo"); }
+  else { let i = 0; ariTimer = setInterval(() => { i += 2; el.textContent = txt.slice(0, i); if (i >= txt.length) { clearInterval(ariTimer); box.classList.remove("escribiendo"); if (!(ariVozOn && ttsOk)) box.classList.remove("hablando"); } }, 22); }
+  if (ariVozOn && ttsOk && !ARI_VIDEO[p]) {
+    const u = new SpeechSynthesisUtterance(txt), voz = vozEs();
+    u.lang = voz ? voz.lang : "es-CO"; if (voz) u.voice = voz; u.rate = 1.02; u.pitch = 1;
+    u.onend = u.onerror = () => box.classList.remove("hablando");
+    try { speechSynthesis.speak(u); } catch (e) { box.classList.remove("hablando"); }
+  } else if (quieto) box.classList.remove("hablando");
+}
+
 /* ---------- Render ---------- */
 function render(foco) {
   const l = pasos(), p = pasoActual();
@@ -1031,6 +1128,7 @@ function render(foco) {
   sig.disabled = !valido(p);
   pintarResumen();
   guardar();
+  if (p !== render.ultimo) { render.ultimo = p; ariUltimo = ""; ariDecir(p); }
   if (foco) { window.scrollTo({ top: 0 }); const h = $("#paso h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 }
 function ir(d) { const l = pasos(); S.i = Math.max(0, Math.min(l.length - 1, S.i + d)); render(true); }
@@ -1085,6 +1183,8 @@ document.addEventListener("click", e => {
     case "wifi": S.wifi = v === "1"; break;
     case "vozesp": S.voz.esp[b.dataset.id] = !S.voz.esp[b.dataset.id]; break;
     case "quiere": S.visita.quiere = v; break;
+    case "ariVoz": ariVozOn = !ariVozOn; try { localStorage.setItem("cc-ari-voz", ariVozOn ? "1" : "0"); } catch (e) {} if (!ariVozOn && ttsOk) speechSynthesis.cancel(); ariDecir(pasoActual(), true); return;
+    case "ariRepetir": ariDecir(pasoActual(), true); return;
     case "abrir": { S.abierto = S.abierto || {}; S.abierto[b.dataset.p] = b.dataset.id; render(); const el = document.querySelector(`.acc.abierta`); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     case "dia": S.visita.dia = v; S.visita.hora = ""; break;
     case "politica": abrirPolitica(); return;
