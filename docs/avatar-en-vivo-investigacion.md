@@ -55,6 +55,14 @@ Supuesto: **una entrevista dura unos 6 minutos**.
 2. **Piloto de la opción C:** probar **HeyGen LiveAvatar** (LITE con Claude como cerebro, o FULL) y **Anam** en sus pruebas gratuitas, con el guion real del cotizador y acento colombiano. Medir el realismo, la demora en responder y el costo real por conversación.
 3. Si el piloto convence, activarlo como experiencia premium, «Habla con Ari en vivo», con un límite mensual de minutos.
 
+## Opción gratuita probada: avatar 3D en el navegador
+
+- **Demo:** `demo-cotizador/ari-3d.html` junto con `demo-cotizador/ari.glb`.
+- **Personaje:** «mpfb.glb» de TalkingHead, hecho con MakeHuman/MPFB y con **licencia CC0** (uso libre, también comercial). Se comprimió de 37 MB a 8,8 MB: texturas WebP de 1024 px y sin normales en las formas de la cara.
+- **Animación:** librería **TalkingHead** (licencia MIT, Three.js), que corre en el navegador del cliente y no tiene costo por minuto.
+- **Voz:** la del navegador (gratis). Los labios siguen un ritmo estimado por palabra; la sincronía es aproximada.
+- **Para producción:** un personaje propio con la imagen de Click Control (MPFB o Avaturn, revisando la licencia), una voz natural en español colombiano (servicio de voz pago por uso) y Claude como cerebro para la conversación en vivo.
+
 ## Fuentes
 
 - https://www.liveavatar.com/
@@ -70,3 +78,5 @@ Supuesto: **una entrevista dura unos 6 minutos**.
 - https://www.toughtongueai.com/blog/best-virtual-avatar-solutions-2026
 - https://spatialreal.ai/blog/best-real-time-ai-avatar-apis
 - https://meetcody.ai/blog/real-time-ai-avatar-models-compared/
+- https://unpkg.com/@met4citizen/talkinghead@1.7.0/README.md
+- https://github.com/met4citizen/TalkingHead
